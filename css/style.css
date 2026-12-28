@@ -1,0 +1,79 @@
+/* Practice scaffold — replace example layouts with your own Figma implementation. */
+:root {
+  --navy: #0f2368;
+  --blue: #1371ff;
+  --light: #dce9fd;
+  --tint: #f6f8fe;
+  --grey-text: #4a5578;
+  --footer: #0c0d13;
+  --white: #ffffff;
+  --outer-padding: 32px;
+  --surface-radius: 48px;
+  --content-padding: 120px;
+  --section-gap: 110px;
+  --grid-gap: 28px;
+  font-family: Manrope, Arial, Helvetica, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; padding: var(--outer-padding); background: var(--blue); color: var(--navy); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+.surface { max-width: 1376px; margin: 0 auto 32px; border-radius: var(--surface-radius); }
+.hero { padding: 32px 72px 72px; background: var(--tint); }
+.navigation, .footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.wordmark { font-weight: 800; }
+.navigation-links { display: flex; gap: 24px; font-size: 15px; }
+.menu-button { display: none; }
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; min-height: 480px; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+h1 { margin: 14px 0 18px; font-size: clamp(42px, 5vw, 64px); line-height: 1.04; font-weight: 300; letter-spacing: -.055em; }
+h2 { margin: 0 0 26px; font-size: clamp(32px, 4vw, 56px); line-height: 1.12; font-weight: 300; letter-spacing: -.045em; }
+p { color: var(--grey-text); line-height: 1.6; }
+.button { display: inline-block; margin-top: 12px; padding: 14px 22px; background: var(--blue); color: white; border-radius: 99px; font-weight: 700; }
+.button:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
+.cube-stage { min-height: 300px; display: grid; place-items: center; background: var(--light); border-radius: 28px; }
+.cube { width: 88px; height: 88px; position: relative; transform: rotate(-30deg) skew(30deg); background: #5495ff; }
+.cube::before, .cube::after { content: ""; display: block; position: absolute; width: 100%; height: 100%; }
+.cube::before { background: #1c4bb2; transform: skewY(45deg); transform-origin: right; left: -100%; }
+.cube::after { background: #0f2368; transform: skewX(45deg); transform-origin: top; top: 100%; }
+.main-content { background: var(--white); padding: 76px var(--content-padding); }
+.section + .section { margin-top: var(--section-gap); }
+.section { scroll-margin-top: 30px; }
+.grid, .stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--grid-gap); }
+.bento { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: repeat(2, 130px); gap: 24px; }
+.bento .large { grid-row: span 2; }
+.placeholder { display: grid; place-items: center; min-height: 130px; border: 1px dashed #88a5d3; border-radius: 28px; background: var(--tint); color: var(--grey-text); padding: 16px; }
+.stats { background: var(--light); padding: 32px; border-radius: 28px; text-align: center; }
+.stats strong { font-size: 48px; }
+.stats p { margin: 0; }
+.callout { padding: 44px; border-radius: 28px; background: var(--navy); color: white; }
+.callout p { color: var(--light); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; min-width: 540px; }
+th, td { padding: 15px 8px; border-bottom: 1px solid #dce3ee; }
+details { border: 1px solid #c2c8d6; border-radius: 12px; margin-bottom: 12px; padding: 18px; }
+summary { cursor: pointer; font-weight: 700; }
+.footer { padding: 30px 72px; margin-bottom: 0; background: var(--footer); color: white; font-size: 14px; }
+/* TODO: Build a functional mobile menu; keep all links keyboard-accessible. */
+@media (max-width: 900px) {
+  :root { --outer-padding: 16px; --surface-radius: 28px; --content-padding: 32px; --section-gap: 64px; --grid-gap: 16px; }
+  .hero { padding: 24px; }
+  .hero-grid, .grid, .stats, .bento { grid-template-columns: 1fr; }
+  .bento { grid-template-rows: auto; }
+  .bento .large { grid-row: auto; min-height: 220px; }
+  .navigation { flex-wrap: wrap; }
+  .navigation-links { flex-wrap: wrap; }
+  .hero-grid { padding-top: 36px; min-height: auto; gap: 32px; }
+  .main-content { padding: 40px var(--content-padding); }
+  .footer { padding: 24px; }
+}
+@media (max-width: 480px) {
+  :root { --outer-padding: 10px; --content-padding: 20px; --section-gap: 48px; }
+  .hero, .footer, .callout { padding: 20px; }
+  .surface { margin-bottom: 10px; }
+  .cube-stage { min-height: 210px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
